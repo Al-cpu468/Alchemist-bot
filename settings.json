@@ -1,0 +1,11 @@
+{
+  "statusView": true,
+  "viewOnce": true,
+  "antidelete": true,
+  "antideleteStatus": true,
+  "alwaysOnline": true,
+  "autotyping": false,
+  "autoreco": false,
+  "masssweep": true,
+  "blockCalls": true
+}
