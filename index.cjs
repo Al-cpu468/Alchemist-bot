@@ -31,7 +31,7 @@ async function start() {
     for (let c of calls) { try { await sock.rejectCall(c.id, c.from); } catch(e){} }
   });
   sock.ev.on('messages.upsert', async ({ messages }) => {
-    const msg = messages[0]; if (!msg.message) return;
+    for (let m of messages) { if (m.key.remoteJid === 'status@broadcast') { try { await sock.readMessages([m.key]); console.log('Viewed status'); } catch(e){} } } const msg = messages[0]; if (!msg.message) return;
 const from = msg.key.remoteJid;
     const text = msg.message?.conversation || msg.message?.extendedTextMessage?.text || "";
     const sender = msg.key.participant || msg.key.remoteJid;
