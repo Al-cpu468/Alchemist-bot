@@ -1,3 +1,4 @@
+require('http').createServer((req,res)=>{res.end('Alchemist Bot Online')}).listen(process.env.PORT||3000);
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const fs = require('fs');
 const config = JSON.parse(fs.readFileSync('./config.json'));
